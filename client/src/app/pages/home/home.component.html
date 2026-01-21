@@ -1,0 +1,63 @@
+<!-- HERO -->
+<section class="home-hero">
+  <h1 class="title">Track Your SSC & Competitive Exams</h1>
+  <p class="subtitle">
+    Stay updated with upcoming exams, eligibility, syllabus and preparation roadmap.
+  </p>
+</section>
+
+<!-- DASHBOARD -->
+<section class="home-dashboard">
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search exams by name, code or conducting body"
+      [(ngModel)]="searchTerm"
+      (input)="searchExams()"
+    />
+  </div>
+
+  <!-- UPCOMING EXAMS -->
+  <h2 class="section-title">
+    Upcoming Exams ({{ filteredExams.length }})
+  </h2>
+
+  <div class="exam-grid" *ngIf="filteredExams.length; else empty">
+
+    <div class="exam-card" *ngFor="let exam of filteredExams">
+
+      <div class="exam-header">
+        <h3 class="exam-name">{{ exam.name }}</h3>
+        <span class="exam-type">{{ exam.examType || 'Exam' }}</span>
+      </div>
+
+      <p class="meta">
+        Conducted by <strong>{{ exam.conductingBody }}</strong>
+      </p>
+
+      <p class="date">
+        📅 Exam Date:
+        <strong>{{ exam.examDate | date:'dd MMM yyyy' }}</strong>
+      </p>
+
+      <p class="fee">
+        💰 Fee: ₹{{ exam.examFee }}
+      </p>
+
+      <button
+        class="button-default custom-btn-primary"
+        (click)="viewExamDetails(exam.id)">
+        View Details
+      </button>
+
+    </div>
+  </div>
+
+  <!-- EMPTY -->
+  <ng-template #empty>
+    <p class="empty">No exams found 📭</p>
+  </ng-template>
+
+</section>

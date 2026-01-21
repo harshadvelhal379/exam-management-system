@@ -1,0 +1,6 @@
+<!-- attempted.componet.html -->
+<h2>Attempted Exams</h2>
+
+<app-user-attempt-table *ngIf="!isAdmin"></app-user-attempt-table>
+
+<app-admin-user-summary *ngIf="isAdmin"></app-admin-user-summary>

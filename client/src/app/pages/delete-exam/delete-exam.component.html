@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>Delete Exam</h2>
+
+<mat-dialog-content>
+  <p>Are you sure you want to delete this exam?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" style="gap: 1rem;">
+  <button (click)="cancel()" class="button-default custom-btn-secondary">Cancel</button>
+  <button (click)="confirmDelete()" [disabled]="loading" class="button-default custom-btn-primary">
+    Delete
+  </button>
+</mat-dialog-actions>

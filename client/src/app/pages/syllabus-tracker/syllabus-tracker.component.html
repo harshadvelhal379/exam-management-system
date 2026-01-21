@@ -1,0 +1,190 @@
+<!-- Syllabus-Tracker.component.html -->
+<h2>Syllabus Tracker</h2>
+
+<!-- ================= EXAM SELECTOR ================= -->
+<div class="exam-selector">
+  <select [(ngModel)]="selectedExam" (change)="onExamChange()">
+    <option *ngFor="let exam of exams" [value]="exam">
+      {{ exam }}
+    </option>
+  </select>
+</div>
+
+<hr />
+
+<!-- =================================================
+     ADMIN VIEW
+================================================= -->
+<div *ngIf="isAdmin">
+
+  <mat-tab-group animationDuration="200ms">
+
+    <!-- ================= ADD CHAPTER ================= -->
+    <mat-tab label="Add Chapter">
+
+      <div class="add-chapter-card">
+
+        <div class="chapter-grid">
+
+          <div class="form-group">
+            <label>Subject *</label>
+            <input
+              type="text"
+              placeholder="e.g. Quantitative Aptitude"
+              [(ngModel)]="newChapter.subject" />
+          </div>
+
+          <div class="form-group">
+            <label>Chapter *</label>
+            <input
+              type="text"
+              placeholder="e.g. Percentage"
+              [(ngModel)]="newChapter.chapter" />
+          </div>
+
+          <div class="form-group small">
+            <label>Order *</label>
+            <input
+              type="number"
+              min="1"
+              [(ngModel)]="newChapter.orderIndex" />
+          </div>
+
+        </div>
+
+        <div class="form-actions right">
+          <button
+            class="button-default custom-btn-primary"
+            (click)="addChapter()"
+            [disabled]="loading">
+            {{ loading ? 'Adding...' : 'Add Chapter' }}
+          </button>
+        </div>
+
+      </div>
+    </mat-tab>
+
+    <!-- ================= EXISTING SYLLABUS ================= -->
+    <mat-tab label="Existing Syllabus">
+
+      <ng-container *ngIf="subjects.length > 0; else noSyllabus">
+
+        <!-- SUBJECT TABS -->
+        <mat-tab-group mat-stretch-tabs>
+
+          <mat-tab
+            *ngFor="let subject of subjects"
+            [label]="subject">
+
+            <table class="existing-syllabus-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Chapter</th>
+                  <th>Order</th>
+                  <th class="action-col">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr
+                  *ngFor="let s of groupedSyllabus[subject]; let i = index">
+
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ s.chapter }}</td>
+                  <td>{{ s.orderIndex }}</td>
+
+                  <td class="action-col">
+                    <button
+                      class="button-default custom-btn-secondary"
+                      (click)="deleteChapter(s.id)">
+                      Delete
+                    </button>
+                  </td>
+
+                </tr>
+              </tbody>
+            </table>
+
+          </mat-tab>
+
+        </mat-tab-group>
+
+      </ng-container>
+
+      <ng-template #noSyllabus>
+        <p class="empty">No syllabus added yet</p>
+      </ng-template>
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>
+
+<!-- =================================================
+     USER VIEW
+================================================= -->
+<div *ngIf="!isAdmin" class="user-view">
+
+  <mat-tab-group animationDuration="200ms">
+
+    <!-- ================= SYLLABUS ================= -->
+    <mat-tab label="Syllabus">
+
+      <ng-container *ngIf="subjects.length > 0; else noUserSyllabus">
+
+        <!-- SUBJECT TABS -->
+        <mat-tab-group  
+         [(selectedIndex)]="activeSubjectIndex"
+         mat-stretch-tabs
+         >
+
+          <mat-tab
+            *ngFor="let subject of subjects"
+            [label]="subject">
+
+            <div
+              class="chapter"
+              *ngFor="let s of groupedSyllabus[subject]">
+
+              <label class="chapter-checkbox">
+
+                <input
+                  type="checkbox"
+                  [checked]="s.UserSyllabusProgresses?.[0]?.isCompleted"
+                  (change)="toggleChapter(s.id)" />
+
+                <span>{{ s.chapter }}</span>
+
+              </label>
+
+            </div>
+
+          </mat-tab>
+
+        </mat-tab-group>
+
+      </ng-container>
+
+      <ng-template #noUserSyllabus>
+        <p class="empty">No syllabus available</p>
+      </ng-template>
+
+    </mat-tab>
+
+    <!-- ================= PROGRESS ================= -->
+    <mat-tab label="Progress">
+
+      <div class="progress-chart">
+        <canvas id="progressChart"></canvas>
+        <p class="progress-text">
+          {{ progress.percentage }}% completed
+        </p>
+      </div>
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

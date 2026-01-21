@@ -1,0 +1,59 @@
+<div class="dialog-backdrop">
+  <div class="dialog">
+
+    <!-- Header -->
+    <h3 class="title">Add Mock Attempt</h3>
+
+    <!-- Exam Selection -->
+   
+
+    <!-- Sections -->
+    <div *ngIf="sectionInputs.length; else noSections">
+
+      <div *ngFor="let s of sectionInputs" class="section">
+        <h4 class="section-title">{{ s.sectionName }}</h4>
+
+        <div class="inputs">
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="s.correct"
+            placeholder="Correct" />
+
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="s.wrong"
+            placeholder="Wrong" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <ng-template #noSections>
+      <p class="empty-text">
+        Please select an exam to enter section-wise scores
+      </p>
+    </ng-template>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="cancel()">
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="loading"
+        (click)="submit()">
+        {{ loading ? 'Saving...' : 'Save Attempt' }}
+      </button>
+    </div>
+
+  </div>
+</div>

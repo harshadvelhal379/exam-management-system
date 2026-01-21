@@ -1,0 +1,17 @@
+/* ============================
+   PAGE TITLE
+============================ */
+h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ============================
+   SECTION SPACING
+============================ */
+app-user-attempt-table,
+app-admin-user-summary {
+  display: block;
+}

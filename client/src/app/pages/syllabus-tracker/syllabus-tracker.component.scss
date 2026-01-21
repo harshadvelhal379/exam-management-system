@@ -1,0 +1,169 @@
+.syllabus-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.syllabus-table th {
+  text-align: left;
+  padding: 10px;
+  background: #f9fafb;
+  font-size: 13px;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.syllabus-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.syllabus-table tr:hover {
+  background-color: #f8fafc;
+}
+.add-chapter-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.form-group input {
+  height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.form-group.small input {
+  text-align: center;
+}
+
+.form-actions.right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+/* ===== Existing Syllabus Table ===== */
+
+.existing-syllabus-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.existing-syllabus-table thead {
+  background-color: #f9fafb;
+}
+
+.existing-syllabus-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.existing-syllabus-table td {
+  font-size: 14px;
+  color: #111827;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.existing-syllabus-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.existing-syllabus-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.existing-syllabus-table .index-col {
+  width: 60px;
+  color: #6b7280;
+}
+
+.existing-syllabus-table .subject-col {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.existing-syllabus-table .order-col {
+  width: 90px;
+  color: #374151;
+}
+
+.existing-syllabus-table .action-col {
+  width: 140px;
+  text-align: right;
+}
+/* ===== Dropdown Styling ===== */
+
+select {
+  height: 38px;
+  margin-bottom: 15px;
+  padding: 6px 36px 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236b7280' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+select:hover {
+  border-color: #9ca3af;
+}
+
+select:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+.subject-group {
+  margin-bottom: 24px;
+}
+
+.subject-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+mat-tab-group {
+  margin-top: 16px;
+}

@@ -1,0 +1,16 @@
+.dialog-title {
+  font-weight: 600;
+}
+
+.dialog-content {
+  font-size: 14px;
+  color: #555;
+}
+
+.dialog-actions {
+  margin-top: 16px;
+
+  button + button {
+    margin-left: 8px;
+  }
+}

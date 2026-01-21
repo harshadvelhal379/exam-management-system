@@ -1,0 +1,16 @@
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 12px;
+    background: #f9fafb;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+  }
+}

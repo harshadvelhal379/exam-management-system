@@ -1,0 +1,176 @@
+.add-form {
+  margin-bottom: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 8px 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  margin-top: 12px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* ===== TABLE HEADER ===== */
+thead {
+  background-color: #f6f8fa;
+}
+
+thead th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+/* ===== TABLE BODY ===== */
+tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #444;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+/* ===== ROW HOVER ===== */
+tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* ===== LAST ROW FIX ===== */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== EXAM COLUMN ===== */
+tbody td:first-child {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ===== TITLE COLUMN ===== */
+tbody td:nth-child(2) {
+  max-width: 420px;
+  line-height: 1.4;
+}
+
+/* ===== STATUS COLUMN ===== */
+.status-active {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.status-inactive {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* ===== ACTION COLUMN ===== */
+td.actions {
+  white-space: nowrap;
+}
+
+/* ===== EMPTY STATE (IF ANY) ===== */
+.empty {
+  margin-top: 40px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    margin-bottom: 16px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    background: #fff;
+  }
+
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: none;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    color: #555;
+  }
+}
+.required {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}

@@ -1,0 +1,29 @@
+<div class="card">
+  <h3>User Attempts Summary</h3>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Email</th>
+        <th>Total Attempts</th>
+        <th>Average Score</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.totalAttempts }}</td>
+        <td>{{ u.avgScore }}</td>
+        <td>
+          <button class="btn-secondary" (click)="viewUser(u.id)">
+            View
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

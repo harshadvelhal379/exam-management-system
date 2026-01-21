@@ -1,0 +1,43 @@
+<div class="card">
+  <div class="header">
+    <h3>Your Attempts</h3>
+
+    <button class="btn-primary" (click)="openAddMockDialog()">
+      + Add Mock Score
+    </button>
+  </div>
+
+  <table class="custom-table" *ngIf="attempts.length; else noData">
+    <thead>
+      <tr>
+        <th>Exam</th>
+        <th>Date</th>
+        <th>Total Score</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let a of attempts">
+        <td>{{ a.examName }}</td>
+        <td>{{ a.createdAt | date:'mediumDate' }}</td>
+        <td>{{ a.totalScore }}</td>
+        <td>
+          <button class="btn-secondary" (click)="viewAttempt(a.id)">
+            View
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p class="empty">No attempts yet</p>
+  </ng-template>
+</div>
+
+<!-- Add Mock Dialog -->
+<app-add-mock-dialog
+  *ngIf="showAddMockDialog"
+  (close)="closeDialog($event)">
+</app-add-mock-dialog>

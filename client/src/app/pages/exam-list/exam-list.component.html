@@ -1,0 +1,98 @@
+<section class="admin-exams">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Manage Exams</h1>
+
+    <button
+      class="button-default custom-btn-primary"
+      routerLink="/admin/exams/add">
+      List Exam
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="exams.length > 0; else empty">
+
+    <table>
+      <thead>
+        <tr>
+          <th (click)="sortBy('id')" class="sortable">
+            ID
+            <span class="sort-icon">{{ getSortIcon('id') }}</span>
+          </th>
+
+          <th (click)="sortBy('name')" class="sortable">
+            Exam Name
+            <span class="sort-icon">{{ getSortIcon('name') }}</span>
+          </th>
+
+          <th>
+            Conducting Body
+          </th>
+
+          <th (click)="sortBy('examFee')" class="sortable">
+            Exam Fee (₹)
+            <span class="sort-icon">{{ getSortIcon('examFee') }}</span>
+          </th>
+
+          <th (click)="sortBy('examDate')" class="sortable">
+            Exam Date
+            <span class="sort-icon">{{ getSortIcon('examDate') }}</span>
+          </th>
+
+          <th (click)="sortBy('applicants')" class="sortable">
+            Applicants
+            <span class="sort-icon">{{ getSortIcon('applicants') }}</span>
+          </th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let exam of exams">
+          <td>{{ exam.id }}</td>
+
+          <td class="title">
+            {{ exam.name }}
+          </td>
+
+          <td>{{ exam.conductingBody }}</td>
+
+          <td class="price">
+            ₹{{ exam.examFee }}
+          </td>
+
+          <td>{{ exam.examDate | date }}</td>
+
+          <td>{{ exam.applicants }}</td>
+
+          <!-- ACTIONS -->
+          <td class="actions">
+            <button
+              class="button-default custom-btn-secondary"
+              [routerLink]="['/admin/exams/edit', exam.id]">
+              Edit
+            </button>
+
+            <button
+              class="button-default custom-btn-primary"
+              (click)="openDeleteDialog(exam.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #empty>
+    <div class="empty">
+      <p>No exams available yet</p>
+    </div>
+  </ng-template>
+
+</section>

@@ -1,0 +1,90 @@
+.admin-products,
+.admin-exams {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f0fdf4;
+}
+
+th, td {
+  padding: 14px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  font-weight: 700;
+  color: #065f46;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+
+  &:hover {
+    background: #f9fafb;
+  }
+}
+
+.title {
+  font-weight: 600;
+}
+
+.price {
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 18px;
+  color: #6b7280;
+}
+.admin-exams {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+.sortable {
+  cursor: pointer;        
+  user-select: none;
+}
+
+.sort-icon {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;       
+}

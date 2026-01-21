@@ -1,0 +1,51 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <!-- Brand -->
+    <div class="logo-container">
+            <img
+              src="assets/images/logo.png"
+              alt="ZsbDragon logo"
+            />
+          </div>
+
+    <h2 class="title">Welcome!</h2>
+    <p class="subtitle">
+      Log in to continue to your account.
+    </p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+
+      <div class="field">
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Email address" />
+      </div>
+
+      <div class="field">
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Password" />
+      </div>
+
+      <button
+        type="submit"
+        class="button-default custom-btn-primary"
+        [disabled]="loginForm.invalid">
+        Sign in
+      </button>
+
+    </form>
+
+    <!-- Register link -->
+    <p class="register-text">
+      Don’t have an account?
+      <a routerLink="/register">Create one</a>
+    </p>
+
+  </div>
+
+</div>

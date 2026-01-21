@@ -1,0 +1,12 @@
+<div class="container mx-auto my-6">
+  <h1 class="text-4xl font-semibold mb-4">{{ exam?.name }}</h1>
+
+  <p><b>Conducting Body:</b> {{ exam?.conductingBody }}</p>
+  <p><b>Exam Fee:</b> ₹{{ exam?.examFee }}</p>
+  <p><b>Exam Date:</b> {{ exam?.examDate | date }}</p>
+  <p><b>Description:</b> {{ exam?.description }}</p>
+
+  <button *ngIf="!isAdmin" class="bg-green-600 text-white py-2 px-4 rounded">
+    Add to Cart
+  </button>
+</div>

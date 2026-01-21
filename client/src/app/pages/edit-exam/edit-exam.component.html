@@ -1,0 +1,158 @@
+<div class="edit-exam-container" *ngIf="!loading; else loadingTpl">
+
+  <h2 class="page-title">✏️ Edit Exam Details</h2>
+
+  <form [formGroup]="examForm" (ngSubmit)="updateExam()" class="exam-form">
+
+    <!-- Basic Information -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Exam Name *</label>
+          <input type="text" formControlName="name" placeholder="Enter exam name" />
+
+          <small class="error"
+            *ngIf="examForm.get('name')?.touched && examForm.get('name')?.invalid">
+            <span *ngIf="examForm.get('name')?.errors?.['required']">
+              Exam name is required
+            </span>
+            <span *ngIf="examForm.get('name')?.errors?.['minlength']">
+              Minimum 3 characters required
+            </span>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Conducting Body *</label>
+          <input type="text" formControlName="conductingBody" placeholder="Conducting body" />
+
+          <small class="error"
+            *ngIf="examForm.get('conductingBody')?.touched && examForm.get('conductingBody')?.invalid">
+            Conducting body is required
+          </small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Exam Code *</label>
+          <input type="text" formControlName="examCode" placeholder="Unique exam code" />
+
+          <small class="error"
+            *ngIf="examForm.get('examCode')?.touched && examForm.get('examCode')?.invalid">
+            <span *ngIf="examForm.get('examCode')?.errors?.['required']">
+              Exam code is required
+            </span>
+            <span *ngIf="examForm.get('examCode')?.errors?.['duplicate']">
+              Code must be unique
+            </span>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Exam Fee (₹) *</label>
+          <input type="number" formControlName="examFee" />
+
+          <small class="error"
+            *ngIf="examForm.get('examFee')?.touched && examForm.get('examFee')?.invalid">
+            <span *ngIf="examForm.get('examFee')?.errors?.['required']">
+              Exam fee is required
+            </span>
+            <span *ngIf="examForm.get('examFee')?.errors?.['min']">
+              Fee must be greater than 0
+            </span>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Date -->
+    <div class="form-section">
+      <h3>Exam Date</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Exam Date *</label>
+          <input type="date" formControlName="examDate" />
+
+          <small class="error"
+            *ngIf="examForm.get('examDate')?.touched && examForm.get('examDate')?.invalid">
+            Exam date is required
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Details -->
+    <div class="form-section">
+      <h3>Additional Details</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Syllabus</label>
+          <input type="text" formControlName="syllabus" placeholder="Syllabus details" />
+        </div>
+
+        <div class="form-group">
+          <label>Language</label>
+          <input type="text" formControlName="language" placeholder="English, Hindi, etc." />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Exam Type</label>
+          <input type="text" formControlName="examType" placeholder="Entrance, Competitive, etc." />
+        </div>
+
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" formControlName="image" placeholder="Image URL" />
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description *</label>
+        <textarea rows="4" formControlName="description" placeholder="Exam description"></textarea>
+
+        <small class="error"
+          *ngIf="examForm.get('description')?.touched && examForm.get('description')?.invalid">
+          <span *ngIf="examForm.get('description')?.errors?.['required']">
+            Description is required
+          </span>
+          <span *ngIf="examForm.get('description')?.errors?.['minlength']">
+            Minimum 10 characters required
+          </span>
+        </small>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        class="button-default custom-btn-secondary"
+        (click)="goBack()">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="button-default custom-btn-primary"
+        style="margin-left: 1rem;"
+        [disabled]="examForm.invalid">
+        Update Exam
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Loading -->
+<ng-template #loadingTpl>
+  <div class="loading">
+    Loading exam details...
+  </div>
+</ng-template>
